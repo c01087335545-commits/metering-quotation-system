@@ -1,0 +1,8 @@
+# OS / Explorer junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Office lock / temp files
+~$*
+*.tmp
