@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  /><title>计量报价 · 第二轮需求确认</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #202a32;
+      background: #f5f7f8;
+      font:
+        15px/1.6 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+      --g: #11685f;
+      --b: #d8dfe5;
+      overflow-wrap: anywhere;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--b);
+    }
+    header > div,
+    main {
+      width: min(940px, 93%);
+      margin: auto;
+    }
+    header > div,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header > div {
+      padding: 16px 0;
+    }
+    strong {
+      font-size: 17px;
+    }
+    em {
+      font-style: normal;
+      background: #e7f3f1;
+      color: var(--g);
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 5px;
+    }
+    svg {
+      width: 34px;
+      height: 34px;
+    }
+    main {
+      margin: 32px auto 84px;
+    }
+    article,
+    aside {
+      background: white;
+      border: 1px solid var(--b);
+      border-radius: 10px;
+      padding: 26px;
+      min-width: 0;
+    }
+    aside {
+      padding: 12px;
+      position: sticky;
+      top: 12px;
+    }
+    .login {
+      max-width: 470px;
+      margin: 9vh auto;
+      padding: 34px;
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.4;
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    p,
+    small {
+      color: #546371;
+    }
+    small {
+      font-size: 13px;
+    }
+    button,
+    input,
+    textarea,
+    a {
+      font: inherit;
+      border: 1px solid var(--b);
+      border-radius: 6px;
+      min-height: 44px;
+      padding: 9px 14px;
+      background: white;
+      color: inherit;
+    }
+    a {
+      text-decoration: none;
+    }
+    button,
+    a {
+      cursor: pointer;
+    }
+    button:hover,
+    a:hover {
+      border-color: var(--g);
+    }
+    .primary,
+    .primary:hover {
+      background: var(--g);
+      color: white;
+      border-color: var(--g);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    input,
+    textarea,
+    .wide,
+    aside button {
+      width: 100%;
+      margin: 6px 0;
+    }
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .login label {
+      display: block;
+      margin: 22px 0 12px;
+    }
+    .grow {
+      flex: 1;
+    }
+    section {
+      padding: 18px 0;
+      border-top: 1px solid #e3e8eb;
+    }
+    article > p {
+      margin: 8px 0 22px;
+    }
+    .choices {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .chosen,
+    .chosen:hover {
+      background: #e7f3f1;
+      color: var(--g);
+      border-color: var(--g);
+      font-weight: 600;
+    }
+    .chosen:before {
+      content: "✓ ";
+      font-weight: bold;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 225px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    aside button {
+      text-align: left;
+      font-size: 14px;
+      border: 0;
+      margin: 0;
+    }
+    aside small {
+      display: block;
+      padding: 8px 12px;
+    }
+    progress {
+      width: 100%;
+      height: 9px;
+      accent-color: var(--g);
+    }
+    footer {
+      position: sticky;
+      bottom: 0;
+      background: white;
+      border-top: 1px solid var(--b);
+      padding: 14px 0;
+    }
+    .drop {
+      border: 1px dashed var(--g);
+      padding: 14px;
+      background: #f4faf9;
+      margin-top: 12px;
+      border-radius: 8px;
+    }
+    .drop input {
+      padding: 6px;
+      overflow: hidden;
+    }
+    .note {
+      border-radius: 6px;
+      padding: 12px;
+      background: #fff4db;
+      color: #774918;
+    }
+    #error:not(:empty) {
+      position: sticky;
+      top: 0;
+      background: #fff0e9;
+      padding: 12px;
+      color: #962b17;
+      z-index: 3;
+    }
+    b {
+      display: block;
+    }
+    .link {
+      color: var(--g);
+      border: 0;
+      padding: 4px 8px;
+      min-height: 36px;
+    }
+    dd {
+      margin: 2px 0 12px;
+      color: var(--g);
+      white-space: pre-wrap;
+    }
+    dt {
+      font-size: 14px;
+      color: #546371;
+    }
+    summary {
+      cursor: pointer;
+      padding: 8px 0;
+    }
+    details {
+      border-top: 1px solid var(--b);
+      padding: 6px 0;
+    }
+    .status {
+      margin-bottom: 16px;
+    }
+    .login .primary {
+      margin-top: 6px;
+    }
+    :focus-visible {
+      outline: 3px solid #4b9488;
+      outline-offset: 2px;
+    }
+    @media (max-width: 720px) {
+      .split {
+        display: block;
+      }
+      aside {
+        position: static;
+        display: flex;
+        overflow: auto;
+        padding: 4px;
+        margin-bottom: 12px;
+      }
+      aside button {
+        width: auto;
+        white-space: nowrap;
+      }
+      aside small {
+        display: none;
+      }
+      article,
+      .login {
+        padding: 16px;
+      }
+      main {
+        margin-top: 16px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      .row,
+      footer,
+      header > div {
+        gap: 6px;
+      }
+      button,
+      input,
+      textarea,
+      a {
+        font-size: 16px;
+        padding: 8px 10px;
+      }
+      footer {
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+      header strong {
+        font-size: 15px;
+      }
+      .login {
+        margin-top: 5vh;
+      }
+      .choices button {
+        flex-grow: 1;
+      }
+      svg {
+        width: 28px;
+      }
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow: auto;
+      padding-bottom: 8px;
+    }
+    nav button {
+      white-space: nowrap;
+      flex: 1;
+    }
+    main {
+      max-width: 820px;
+    }
+    textarea {
+      display: block;
+    }
+    input[type="checkbox"] {
+      width: 20px;
+      min-height: 20px;
+      vertical-align: middle;
+      accent-color: var(--g);
+    }
+    .warn {
+      color: #905008;
+    }
+    .muted {
+      display: block;
+      margin: 12px 0;
+    }
+    #message:not(:empty) {
+      padding: 10px;
+      background: #fff4db;
+      color: #774918;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+    dd {
+      white-space: pre-wrap;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    footer {
+      flex-wrap: wrap;
+    }
+    h1 {
+      scroll-margin-top: 55px;
+    }
+    #pick {
+      display: none;
+    }
+  </style>
+  <header>
+    <div>
+      <strong>计量报价系统</strong><em>二次确认 · 离线版</em
+      ><span class="grow"></span><small>Xk1001</small>
+    </div>
+  </header>
+  <main>
+    <div class="row">
+      <small class="grow" id="saved" role="status"></small
+      ><button data-act="backup" class="link">导出进度</button
+      ><button data-act="import" class="link">导入续填</button
+      ><input id="pick" type="file" accept=".json" />
+    </div>
+    <p class="note">
+      仓库公开。只填写可公开的业务规则，示例金额均为虚构。真实材料、文件名和敏感说明请微信私发总管。
+    </p>
+    <div id="message" role="alert"></div>
+    <div id="progress"></div>
+    <nav></nav>
+    <article></article>
+  </main>
+  <script>
+    const form = {
+      questions: [
+        [
+          "基础价表怎么更新？",
+          "公共库可随时上传多份 Excel。请按实际更新方式选择。",
+          [
+            "通常上传什么？|完整新表|只传增量|两种都有",
+            "完整新表中没有的旧设备|保留原价|停用旧价",
+            "两张有效表里同设备同服务不同价|按表优先级（请注明顺序）|由操作人选择",
+            "新价生效后的未完成草稿|自动重算|提示后选择|保留原价",
+            "已成交价格跟随基础价更新吗？|不随之改变|跟随更新",
+          ],
+        ],
+        [
+          "折后金额怎么取整？",
+          "以下均为虚构算例。请按平常收法选择两笔。",
+          [
+            "101 元 × 3 台，八五折，另加不打折代送费 40 元|298 元 · 每台四舍五入|295 元 · 每台去尾|298 元 · 总额四舍五入|297 元 · 总额去尾|297.55 元 · 保留到分",
+            "102 元 × 3 台，八五折，无其他费用|261 元 · 每台四舍五入|260 元 · 总额四舍五入|258 元 · 每台去尾|260.10 元 · 保留到分",
+          ],
+        ],
+        [
+          "整单议价后，单价怎么记？",
+          "三台原价 100、200、300 元，最终总价谈到 500 元。",
+          [
+            "怎么体现优惠？|按原价比例分摊|表尾减 100 元|两种都用",
+            "取整后有尾差，由谁决定调哪一行？",
+            "只送检第二台时，结算用多少元或怎么算？",
+            "另有不可折代送费，是否先扣除再分摊？|是|否|不适用",
+          ],
+        ],
+        [
+          "价格空着，能出正式件吗？",
+          "已知可以存草稿。这里只问正式输出，空价并不代表免费。",
+          [
+            "普通自检项缺价|无章和带章都不行|只能出无章件|无章和带章都可以",
+            "代送暂未询到价格|无章和带章都不行|只能出无章件|无章和带章都可以",
+            "代送空价怎么写？|单价空白，备注外协|单价空白，备注代送|面议|待定|不列出",
+            "合计方式|只算有价项，注明不含待定项|不显示总计|不允许空价出单",
+          ],
+        ],
+        [
+          "自动带价遇到冲突怎么办？",
+          "客户自带价格指对方发来的需求表上已经填写的单价。",
+          [
+            "历史成交 100 元，客户新表写 80 元|用 100 元|用 80 元|并列展示，操作人选",
+            "如果 80 元只是预算或上限？|仅参考|按上题处理",
+            "型号前缀相同或尾字母、数字不同，带价提醒未确认时|禁止出正式件|允许出正式件",
+            "名称和型号仍有多个价格|先填无冲突项，冲突留空待选|整单等人工处理",
+          ],
+        ],
+        [
+          "哪一版算成交？",
+          "同一报价可修改多次，最后谈妥的报价就是合同价格。",
+          [
+            "日常仅显示最新版本，旧版可查，谈妥后点确认成交|符合习惯|需要其他触发动作（请说明）",
+            "上次甲 100、乙 200，这次只谈妥甲 90，下次乙取什么价？|继续用 200|回到基础价|看合同范围或期限",
+            "如果 90 元只适用某一批设备，靠什么辨别？如合同号、期间或设备编号",
+          ],
+        ],
+        [
+          "正式报价单怎样输出？",
+          "样张请通过微信私发，备注中仅写材料代号。",
+          [
+            "10 台同型号同价设备|合并一行|逐台列出|沿用客户原表",
+            "仅 1 台改价时拆成 9＋1？|是|否|逐台列出，无需拆分",
+            "一期必须导出的格式（可多选）|Excel|Word|PDF",
+            "公司与所的模板|分别固定|共用模板",
+            "每页业务专用章，不用骑缝章。如何用章？|系统直接生成|导出后另行盖章",
+            "含税 6% 是否全部适用？|全部适用|有例外（请说明）",
+          ],
+        ],
+        [
+          "结算按哪天、几次收费？",
+          "二期预留，可后补。6 月委托、7 月完成，7 月 1 日合同价从 100 调到 90 元，年底结算。",
+          [
+            "这一笔如何取价？|委托日 100 元|完成日 90 元|结算日 90 元|看合同约定",
+            "同一台设备两个登记号，如何区分正常收费与免费重检？",
+            "加急费、修理费|沿用结算明细|按合同重算",
+            "合同未覆盖的设备|直接用原系统价格|提示补报价",
+          ],
+        ],
+      ],
+      materials: [
+        [
+          "基础价格库 Excel",
+          "每种格式一份，最好附更新前后版本。注明标准价列、含税情况、适用范围和启用日期。",
+        ],
+        [
+          "客户原始需求",
+          "已提供的清单不必重复发。请私发截图、手机拍照各一份，并注明必须支持的格式。",
+        ],
+        [
+          "客户回传改价",
+          "原报价、客户回传 Word、最终报价。优先整单改价与局部改价各一组。",
+        ],
+        [
+          "正式模板及成品",
+          "可编辑模板及对应无真实印章的成品。尽量覆盖折扣、非八五折、代送、多页及不同主体。",
+        ],
+        [
+          "报价至结算案例",
+          "同一批次的成交明细、系统导出与人工结算结果，标注一笔改价原因。无需完整合同。",
+        ],
+      ],
+    };
+    const statuses = [
+      "已微信发送",
+      "之前已提供",
+      "已准备，稍后发送",
+      "暂时无法提供",
+      "不适用",
+    ];
+    const key = "xk1001-reply-v2",
+      $ = (s) => document.querySelector(s),
+      escapeText = (s) =>
+        String(s ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+    const labels = [
+      "价表更新",
+      "折扣取整",
+      "整单议价",
+      "空价签发",
+      "选价冲突",
+      "成交价格",
+      "报价输出",
+      "结算预留",
+      "材料登记",
+      "核对导出",
+    ];
+    const fields = form.questions.map(([title, hint, items], i) =>
+      items.map((line, j) => {
+        let [label, ...options] = line.split("|");
+        return {
+          id: `Q${i + 1}.${j + 1}`,
+          label,
+          options: options.length
+            ? [...options, "其他", "待核实", "微信另说"]
+            : [],
+          multi: label.includes("多选"),
+        };
+      }),
+    );
+    const materials = form.materials.map(([label, hint], i) => ({
+      id: "M" + (i + 1),
+      label,
+      hint,
+      options: statuses,
+    }));
+    const notes = fields.map((_, i) => ({
+      id: `Q${i + 1}.说明`,
+      label: "补充说明（选填）",
+      options: [],
+    }));
+    const all = [...fields.flat(), ...notes, ...materials];
+    let answers = {},
+      step = 0;
+    const value = (f) => answers[f.id] || "",
+      done = (group) => group.every((f) => value(f).trim()),
+      button = (label, act, c = "") =>
+        `<button data-act="${act}" class="${c}">${label}</button>`;
+    function packet(final) {
+      return {
+        format: key,
+        author: "Xk1001",
+        kind: final ? "final" : "progress",
+        publicConfirmed: final,
+        at: new Date().toISOString(),
+        step,
+        answers: Object.fromEntries(
+          all
+            .filter((f) => value(f).trim())
+            .map((f) => [f.id, value(f).trim()]),
+        ),
+      };
+    }
+    function restore(d) {
+      if (
+        d?.format !== key ||
+        !d.answers ||
+        typeof d.answers !== "object" ||
+        Array.isArray(d.answers) ||
+        !Number.isInteger(d.step) ||
+        d.step < 0 ||
+        d.step > 9
+      )
+        throw Error("请使用本问卷导出的第二轮 JSON");
+      const next = {};
+      for (const [id, s] of Object.entries(d.answers)) {
+        const f = all.find((x) => x.id === id);
+        if (
+          !f ||
+          typeof s !== "string" ||
+          s.length > 600 ||
+          (f.options.length &&
+            !(f.multi ? s.split("；") : [s]).every((x) =>
+              f.options.includes(x),
+            ))
+        )
+          throw Error("回执字段不匹配：" + id);
+        next[id] = s;
+      }
+      answers = next;
+      step = d.step;
+    }
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(packet(false)));
+        $("#saved").textContent =
+          "已在本机保存 · " + new Date().toLocaleTimeString();
+      } catch {
+        $("#saved").textContent = "本机保存不可用，请先导出进度再关闭";
+      }
+    }
+    function progress() {
+      const n = fields.slice(0, 7).filter(done).length,
+        m = materials.filter((f) => value(f)).length;
+      $("#progress").innerHTML =
+        `<small>一期 ${n}/7　结算 ${done(fields[7]) ? "已填" : "可后补"}　材料 ${m}/5</small><progress value="${n + m}" max="12"></progress>`;
+      const nav = $("nav");
+      nav.innerHTML = labels
+        .map((t, i) =>
+          button(
+            `${i < 8 ? i + 1 + ". " : ""}${t}`,
+            i,
+            i === step ? "chosen" : "",
+          ),
+        )
+        .join("");
+      const active = nav.children[step];
+      nav.scrollLeft = active.offsetLeft - nav.offsetLeft - 25;
+    }
+    function input(f) {
+      return `<section><b>${f.label}</b>${f.hint ? `<p>${f.hint}</p>` : ""}${
+        f.options.length
+          ? `<div class="choices">${f.options
+              .map((o, i) => {
+                const on = value(f).split("；").includes(o);
+                return `<button data-id="${f.id}" data-index="${i}" aria-pressed="${on}" class="${on ? "chosen" : ""}">${o}</button>`;
+              })
+              .join("")}</div>`
+          : `<textarea maxlength="600" aria-label="${f.label}" data-text="${f.id}" placeholder="仅填写可公开的规则，不便公开可写微信另说">${escapeText(value(f))}</textarea>`
+      }</section>`;
+    }
+    function review() {
+      const missing = fields
+        .slice(0, 7)
+        .map((g, i) => (done(g) ? "" : `Q${i + 1}`))
+        .filter(Boolean)
+        .concat(materials.filter((f) => !value(f)).map((f) => f.id));
+      return (
+        `<h1>核对公开回执</h1><p>${missing.length ? "还需填写：" + missing.join("、") : "请逐项核对下列内容，尤其是手填文字。"}</p>` +
+        [...fields.map((g, i) => [...g, notes[i]]), materials]
+          .map(
+            (g, i) =>
+              `<section><div class="row"><b class="grow">${labels[i]}</b>${button("修改", i, "link")}</div><dl>${g.map((f) => `<dt>${f.id}　${f.label}</dt><dd>${escapeText(value(f) || "—")}</dd>`).join("")}</dl></section>`,
+          )
+          .join("") +
+        `<p class="note">此文件仅含上述答复、材料状态和填写标识，不含附件。下载不等于提交，请交给 Agent 检查后再推送。</p><label><input type="checkbox" id="public" ${missing.length ? "disabled" : ""}> 我已核对，以上内容可在公开仓库中发布。</label>`
+      );
+    }
+    function render() {
+      progress();
+      let body;
+      if (step < 8) {
+        const [t, h] = form.questions[step];
+        body =
+          `<em>第 ${step + 1} / 8 题${step === 7 ? " · 可后补" : ""}</em><h1>${t}</h1><p>${h}</p>` +
+          fields[step].map(input).join("") +
+          input(notes[step]);
+      } else if (step === 8) {
+        body =
+          "<h1>材料提供情况</h1><p>优先提供 M1、M4。只登记状态，附件请按 M 编号通过微信私发总管。可先提交，之后再补。</p>" +
+          materials
+            .map((f) => input({ ...f, label: f.id + "　" + f.label }))
+            .join("");
+      } else body = review();
+      $("article").innerHTML =
+        body +
+        `<footer>${step ? button("上一步", step - 1) : ""}<span class="grow"></span>${step < 9 ? button(step === 7 ? "登记材料" : step === 8 ? "核对汇总" : "下一题 →", step + 1, "primary") : '<button data-act="final" disabled class="primary">下载公开回执 JSON</button>'}</footer>`;
+    }
+    function download(final) {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob([JSON.stringify(packet(final), null, 2)], {
+          type: "application/json",
+        }),
+      );
+      link.download = final
+        ? "Xk1001-第二轮回执.json"
+        : "Xk1001-二轮进度-勿提交.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      $("#message").textContent = final
+        ? "已请求下载。请确认下载完成，再按填写任务说明让 Agent 检查并回传。"
+        : "进度文件仅用于续填，请勿提交。";
+      window.scrollTo(0, 0);
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      $("#message").textContent = "";
+      const { id, index, act } = b.dataset;
+      if (id) {
+        const f = all.find((f) => f.id === id),
+          o = f.options[index],
+          s = value(f)
+            .split("；")
+            .filter((x) => x && !["待核实", "微信另说"].includes(x));
+        answers[id] =
+          f.multi && !["待核实", "微信另说"].includes(o)
+            ? (s.includes(o) ? s.filter((x) => x !== o) : [...s, o]).join("；")
+            : o;
+        for (const el of b.parentElement.children) {
+          const on = value(f).split("；").includes(f.options[el.dataset.index]);
+          el.classList.toggle("chosen", on);
+          el.setAttribute("aria-pressed", String(on));
+        }
+        save();
+        progress();
+        return;
+      }
+      if (act === "import") return $("#pick").click();
+      if (act === "backup") return download(false);
+      if (act === "final") {
+        if ($("#public")?.checked && !$("#public").disabled) download(true);
+        return;
+      }
+      step = Number(act);
+      save();
+      render();
+      window.scrollTo(0, 0);
+    });
+    document.addEventListener("input", (e) => {
+      const el = e.target;
+      if (el.id === "public") $("[data-act=final]").disabled = !el.checked;
+      if (el.dataset.text) {
+        answers[el.dataset.text] = el.value;
+        save();
+        progress();
+      }
+    });
+    $("#pick").onchange = async (e) => {
+      const f = e.target.files[0];
+      e.target.value = "";
+      if (!f) return;
+      try {
+        if (f.size > 200000)
+          throw Error("请选择本问卷的 JSON，不要选择业务材料");
+        const d = JSON.parse(await f.text());
+        if (
+          Object.keys(answers).length &&
+          !confirm("导入将替换本机填写进度，确定继续？")
+        )
+          return;
+        restore(d);
+        save();
+        render();
+        $("#message").textContent = "已导入，请重新核对。";
+      } catch (err) {
+        $("#message").textContent =
+          err instanceof SyntaxError ? "无效的 JSON 文件" : err.message;
+      }
+    };
+    try {
+      let raw = localStorage.getItem(key);
+      if (raw) {
+        restore(JSON.parse(raw));
+        $("#saved").textContent = "已恢复本机进度";
+      } else $("#saved").textContent = "填写时自动保存在本机";
+    } catch {
+      $("#saved").textContent = "未能恢复，请导入备份或手动导出进度";
+    }
+    render();
+  </script>
+</html>
